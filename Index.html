@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Windows 3.1 in v86 (Demo)</title>
+</head>
+<body>
+  <div id="screen"></div>
+  <script src="https://copy.sh/v86/build/v86_all.js"></script>
+  <script>
+    // Start v86 and fetch the .img from copy.sh's server!
+    const emulator = new V86Starter({
+      wasm_path: "https://copy.sh/v86/build/v86.wasm",
+      memory_size: 24 * 1024 * 1024,
+      screen_container: document.getElementById("screen"),
+      bios: { url: "https://copy.sh/v86/bios/seabios.bin" },
+      vga_bios: { url: "https://copy.sh/v86/bios/vgabios.bin" },
+      hda: { 
+        url: "https://copy.sh/v86/images/windows31.img" // This is a preinstalled Windows 3.1 image!
+      },
+      autostart: true
+    });
+  </script>
+</body>
+</html>
